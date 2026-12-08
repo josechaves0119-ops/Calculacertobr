@@ -1,0 +1,27 @@
+---
+import "../styles/global.css";
+const {
+  title = "CalculaCerto BR | Calculadoras gratuitas",
+  description = "Calculadoras gratuitas de salário, hora extra, décimo terceiro, férias, rescisão e FGTS.",
+  canonical
+} = Astro.props;
+const pageUrl = canonical ?? new URL(Astro.url.pathname, Astro.site).toString();
+---
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#10243a" />
+    <meta name="description" content={description} />
+    <link rel="canonical" href={pageUrl} />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={pageUrl} />
+    <title>{title}</title>
+  </head>
+  <body>
+    <slot />
+  </body>
+</html>

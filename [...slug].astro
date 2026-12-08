@@ -1,0 +1,50 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import Header from "../components/Header.astro";
+import Footer from "../components/Footer.astro";
+import Calculator from "../components/Calculator";
+import { calculators } from "../data/calculators";
+
+export function getStaticPaths() {
+  return calculators.map((item) => ({
+    params: { slug: `calculadora-${item.slug}` },
+    props: { item }
+  }));
+}
+const { item } = Astro.props;
+const descriptions: Record<string, string> = {
+  "salario-liquido": "Informe o salário bruto e veja uma estimativa dos descontos de INSS e IRRF e do valor líquido.",
+  "hora-extra": "Informe salário, jornada semanal, quantidade de horas extras e adicional para estimar o valor.",
+  "decimo-terceiro": "Calcule o décimo terceiro proporcional conforme os meses elegíveis trabalhados no ano.",
+  "ferias": "Simule o valor bruto das férias e o adicional constitucional de um terço.",
+  "rescisao": "Faça uma simulação inicial de verbas rescisórias com dados básicos do contrato.",
+  "fgts": "Estime depósitos de FGTS considerando salário mensal e quantidade de meses."
+};
+---
+<BaseLayout title={`${item.title}: calculadora gratuita | CalculaCerto BR`}
+  description={descriptions[item.slug]}
+>
+  <Header />
+  <main class="tool-page container">
+    <div class="breadcrumbs"><a href="/">Início</a><span>/</span><a href="/#calculadoras">Calculadoras</a><span>/</span><b>{item.title}</b></div>
+    <div class="tool-page-heading">
+      <span class="tool-icon large">{item.icon}</span>
+      <div><span class="eyebrow">{item.category.toUpperCase()}</span><h1>{item.title}</h1><p>{item.description}</p></div>
+    </div>
+    <div class="tool-layout">
+      <div>
+        <Calculator client:load slug={item.slug} />
+        <article class="content-article">
+          <h2>Como funciona a calculadora de {item.title.toLowerCase()}?</h2>
+          <p>{descriptions[item.slug]} O resultado apresentado é uma estimativa baseada nos dados informados e nas regras simplificadas descritas nesta ferramenta.</p>
+          <h2>O que considerar?</h2>
+          <p>Valores efetivos podem variar conforme legislação vigente, convenção coletiva, datas, adicionais, descontos, histórico do contrato e informações individuais. Confira os dados e procure orientação qualificada quando necessário.</p>
+          <h2>Este resultado é oficial?</h2>
+          <p>Não. Esta ferramenta tem finalidade educativa e informativa. Não substitui demonstrativo de pagamento, cálculo do empregador, contador ou orientação jurídica.</p>
+        </article>
+      </div>
+      <aside class="tool-aside"><div class="aside-card"><span class="aside-icon">✓</span><h3>Gratuito e direto</h3><p>Use a ferramenta sem criar uma conta.</p></div><div class="aside-card"><h3>Outras calculadoras</h3><ul>{calculators.filter((c) => c.slug !== item.slug).map((c) => <li><a href={`/calculadora-${c.slug}`}>{c.title} ↗</a></li>)}</ul></div></aside>
+    </div>
+  </main>
+  <Footer />
+</BaseLayout>

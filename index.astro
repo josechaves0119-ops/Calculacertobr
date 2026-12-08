@@ -1,0 +1,68 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import Header from "../components/Header.astro";
+import Footer from "../components/Footer.astro";
+import { calculators } from "../data/calculators";
+---
+<BaseLayout title="CalculaCerto BR | Calculadoras trabalhistas e financeiras"
+  description="Faça cálculos gratuitos de salário líquido, hora extra, décimo terceiro, férias, rescisão e FGTS. Simples, rápido e direto.">
+  <Header />
+  <main>
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <span class="eyebrow"><span class="eyebrow-dot"></span> FERRAMENTAS GRATUITAS PARA O SEU DIA A DIA</span>
+          <h1>Entenda seus números.<br /><em>Decida com confiança.</em></h1>
+          <p>Calculadoras simples para você entender seu salário, seus direitos e organizar melhor seu dinheiro.</p>
+          <div class="hero-actions"><a class="button button-primary" href="#calculadoras">Explorar calculadoras <span>→</span></a><a class="text-link" href="#como-funciona">Como funciona</a></div>
+          <div class="hero-proof"><span>✓ Sem cadastro</span><span>✓ Grátis para usar</span><span>✓ Resultado na hora</span></div>
+        </div>
+        <div class="hero-card" aria-label="Exemplo ilustrativo de resultado de cálculo">
+          <div class="hero-card-top"><span class="mini-icon">↗</span><span>SIMULAÇÃO ILUSTRATIVA</span><span class="status-dot"></span></div>
+          <p class="card-label">Salário líquido estimado</p>
+          <strong class="hero-number">R$ 2.284,36</strong>
+          <div class="fake-bar"><span></span></div>
+          <div class="hero-card-row"><span>Salário bruto</span><b>R$ 2.500,00</b></div>
+          <div class="hero-card-row"><span>Descontos estimados</span><b>R$ 215,64</b></div>
+          <div class="hero-card-foot"><span>✦</span> Uma forma mais clara de entender suas contas.</div>
+        </div>
+      </div>
+      <div class="hero-orb orb-one"></div><div class="hero-orb orb-two"></div>
+    </section>
+
+    <section class="container search-section" id="calculadoras">
+      <div class="section-heading">
+        <div><span class="eyebrow">FERRAMENTAS</span><h2>O que você precisa calcular?</h2></div>
+        <p>Escolha uma ferramenta e tenha uma estimativa em poucos segundos.</p>
+      </div>
+      <div class="calculator-grid">
+        {calculators.map((item) => (
+          <a class="tool-card" href={`/calculadora-${item.slug}`}>
+            <span class="tool-icon">{item.icon}</span>
+            <span class="tool-category">{item.category}</span>
+            <h3>{item.title}</h3>
+            <p>{item.description}</p>
+            <span class="tool-link">Calcular agora <b>↗</b></span>
+          </a>
+        ))}
+      </div>
+    </section>
+
+    <section class="category-section" id="categorias">
+      <div class="container">
+        <span class="eyebrow">POR ASSUNTO</span><h2>Organize sua busca</h2>
+        <div class="category-grid">
+          <a href="/#calculadoras"><span>💼</span><b>Salário e trabalho</b><small>Salário líquido e horas extras</small></a>
+          <a href="/#calculadoras"><span>⚖️</span><b>Direitos trabalhistas</b><small>13º, férias e rescisão</small></a>
+          <a href="/#calculadoras"><span>📊</span><b>Organização financeira</b><small>FGTS e planejamento</small></a>
+        </div>
+      </div>
+    </section>
+
+    <section class="container info-section" id="como-funciona">
+      <div class="info-copy"><span class="eyebrow">SIMPLES E TRANSPARENTE</span><h2>Informação clara para escolhas melhores.</h2><p>Preencha os campos, confira o resultado e entenda os principais fatores que influenciam o cálculo. Nossas ferramentas são gratuitas e não exigem cadastro.</p></div>
+      <div class="info-points"><div><span>01</span><div><b>Escolha a calculadora</b><p>Encontre a ferramenta relacionada à sua dúvida.</p></div></div><div><span>02</span><div><b>Informe seus dados</b><p>Preencha os campos solicitados com atenção.</p></div></div><div><span>03</span><div><b>Veja sua estimativa</b><p>Confira o resultado e as observações importantes.</p></div></div></div>
+    </section>
+  </main>
+  <Footer />
+</BaseLayout>
